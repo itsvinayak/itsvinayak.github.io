@@ -1,30 +1,18 @@
-"use client"
+'use client';
 
-import {ThemeProvider} from 'next-themes';
-import { useState, useEffect } from 'react'
+import { ThemeProvider } from 'next-themes';
+import type { ReactNode } from 'react';
 
 type Props = {
-    children: string | React.JSX.Element | React.JSX.Element[];
-  }
+  children: ReactNode;
+};
 
-const Provider = ({children} : Props) => {
-
-const [mounted,setMounted] = useState<boolean>(false);
-
-useEffect (() => {
-    setMounted(true);
-},[]);
-
-if(!mounted){
-    return <>{children}</>;
-}
-
-
+const Provider = ({ children }: Props) => {
   return (
-    <ThemeProvider enableSystem={true} attribute='class'>
+    <ThemeProvider attribute='class' enableSystem>
       {children}
     </ThemeProvider>
-  )
-}
+  );
+};
 
 export default Provider;

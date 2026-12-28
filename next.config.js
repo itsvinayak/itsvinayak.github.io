@@ -19,7 +19,6 @@ const withPWA = require('next-pwa')(config);
 const nextConfig = withPWA({
   reactStrictMode: true,
   pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
-  swcMinify: true,
 
   experimental: {
     optimizePackageImports: [
